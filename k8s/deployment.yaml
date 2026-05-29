@@ -1,0 +1,26 @@
+apiVersion: apps/v1
+kind: Deployment
+
+metadata:
+  name: spotify-deployment
+
+spec:
+  replicas: 2
+
+  selector:
+    matchLabels:
+      app: spotify
+
+  template:
+    metadata:
+      labels:
+        app: spotify
+
+    spec:
+      containers:
+      - name: spotify-container
+        image: spotify-clone
+        imagePullPolicy: Never
+
+        ports:
+        - containerPort: 80
